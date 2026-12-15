@@ -2,6 +2,11 @@
 
 ## v0.1.5 — Submission candidate, unreleased
 
+### Submission preparation update, 2026-12-15
+
+- Separate repository acquisition and inspection from the local plugin-loading command in both READMEs to address the portal's download-and-run warning; portal re-validation remains outstanding.
+- Record a passing local strict directory-profile validation using Claude Code 2.1.347. This does not establish model behavior, a directory security scan result, or policy compliance. The skill instructions and their SHA-256 are unchanged.
+
 Prepared 2026-11-26. No tag, release, merge, or directory submission is implied. This version distinguishes the revised skill from the previously uploaded v0.1.3 and a separate local v0.1.4 candidate, which is not incorporated here.
 
 ### Changed

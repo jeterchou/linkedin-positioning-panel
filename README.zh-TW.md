@@ -95,13 +95,13 @@
 
 ### Claude Code
 
-clone 本專案後，**在專案資料夾內**啟動 Claude Code，下方範例中的 `examples/` 路徑才會正確：
+從 [GitHub](https://github.com/jeterchou/linkedin-positioning-panel) 下載或 clone 本專案，先檢視內容，再**於下載的專案資料夾內**開啟終端機，下方範例中的 `examples/` 路徑才會正確。已安裝 Claude Code 後，以這個指令載入本機資料夾：
 
 ```text
-git clone https://github.com/jeterchou/linkedin-positioning-panel
-cd linkedin-positioning-panel
 claude --plugin-dir .
 ```
+
+此指令載入本機 plugin，不會下載儲存庫或安裝 Claude Code。
 
 以 plugin 方式載入時，Skill 的完整名稱是 `linkedin-positioning-panel:linkedin-positioning-panel`。在 Claude Code 2.1.322 的確認中，簡短指令 `/linkedin-positioning-panel` 也能載入。若另外安裝了同名 Skill，請使用完整名稱。
 
@@ -184,6 +184,12 @@ claude.ai 對話已測試一次（見「測試狀態」）。Cowork **尚未測�
 ## 測試狀態
 
 所有測試只使用虛構資料，在私人、臨時的專案或帳號中進行，每個案例各執行一次。除非該列另有註明，環境都是 Linux 上的 Claude Code 2.1.322 非互動模式（`claude -p`），使用一份英文雙欄 PDF 與一份中文貼上文字。v0.1.3 的包裝檢查則改用 `examples/` 中的 Markdown 範例，其中一項是在網頁版 claude.ai 對話中執行，不是 Claude Code。主機回報的模型未經獨立確認。一個版本的結果不計為另一個版本的通過。
+
+### 本機套件驗證，2026-12-15
+
+Linux 上使用 Claude Code 2.1.347 執行 `claude plugin validate --strict --profile directory --json .`，v0.1.5 候選版通過此指令涵蓋的檢查，manifest 無警告、directory 無 findings。SKILL.md SHA-256 為 `257047064aafe2ac1be852c56cd50eec53ffd98c7729970139e8c64609e89fbd`，與 PR #4 的 `2c239e4` 一致。驗證器將 Skill 的主機行為標示為未讀取（`process`）；本結果是套件驗證，不是模型執行測試、目錄安全掃描或政策核准。最終 Commit 仍須在後台驗證。
+
+安裝範例已將取得並檢視儲存庫，與載入本機 plugin 的指令分開說明，移除合併呈現的下載並執行範例；後台警告是否消除，仍須由後台查核。
 
 ### 目前 v0.1.5 候選版：待執行的 Claude 查詢測試
 

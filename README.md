@@ -95,13 +95,13 @@ The repository root is also a Claude plugin. Its manifest is `.claude-plugin/plu
 
 ### Claude Code
 
-Clone the repository, then start Claude Code **from inside the repository folder**, so that the `examples/` paths below resolve:
+Download or clone this repository from [GitHub](https://github.com/jeterchou/linkedin-positioning-panel), then inspect its contents. Open a terminal **inside the downloaded repository folder**, so that the `examples/` paths below resolve. With Claude Code already installed, load this local folder:
 
 ```text
-git clone https://github.com/jeterchou/linkedin-positioning-panel
-cd linkedin-positioning-panel
 claude --plugin-dir .
 ```
+
+This command loads the local plugin; it does not download the repository or install Claude Code.
 
 Loaded as a plugin, the skill's full name is `linkedin-positioning-panel:linkedin-positioning-panel`. In a Claude Code 2.1.322 check, the short command `/linkedin-positioning-panel` also loaded it. If another skill with the same name is installed, use the full name.
 
@@ -184,6 +184,12 @@ Never invent or upgrade job titles, employers, dates, responsibilities, team siz
 ## Test status
 
 All tests used fictional data only, in private, temporary projects or accounts, one run per case. Unless a row says otherwise, they ran in Claude Code 2.1.322 on Linux in non-interactive mode (`claude -p`), using an English two-column PDF and Chinese pasted text. The v0.1.3 packaging checks instead used the Markdown samples in `examples/`, and one of them ran in claude.ai chat on the web, not in Claude Code. Where the host reported a model, it was not independently established. Results from one revision are not counted as passes for another.
+
+### Local package validation, 2026-12-15
+
+Claude Code 2.1.347 on Linux: `claude plugin validate --strict --profile directory --json .` passed on the v0.1.5 candidate with no manifest warnings or directory findings in the checks this command runs. The SKILL.md SHA-256 was `257047064aafe2ac1be852c56cd50eec53ffd98c7729970139e8c64609e89fbd`, matching PR #4 at `2c239e4`. The validator reported the skill host behavior as unread (`process`); this is package validation, not a model-execution test, directory security scan, or policy approval. The portal must still validate the final commit.
+
+The installation example now describes obtaining and inspecting the repository separately from the command that loads the local plugin. This removes the combined download-and-run example; whether the portal warning clears must be checked in the portal.
 
 ### Current v0.1.5 candidate: lookup cases awaiting Claude runtime testing
 
