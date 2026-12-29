@@ -2,7 +2,7 @@
 
 English | [繁體中文](#隱私權說明--linkedin-positioning-panel)
 
-Last updated: 2026-11-26 · Applies to plugin version 0.1.5 and its bundled skill instructions. Changes to this notice are tracked in this repository's history.
+Last updated: 2026-12-30 · Applies to plugin version 0.1.5 and its bundled skill instructions. Changes to this notice are tracked in this repository's history.
 
 LinkedIn Positioning Panel is an instructions-only Claude plugin. It contains one skill (written instructions) and no code, hooks, scripts, MCP servers, or connectors. The author does not run any service for it. It is not affiliated with or endorsed by LinkedIn.
 
@@ -19,11 +19,11 @@ LinkedIn Positioning Panel is an instructions-only Claude plugin. It contains on
 
 ## Report files
 
-- **When they are written.** When the environment supports file writing, a complete review writes three Markdown reports by default. The reports contain your profile content and the analysis.
-- **Where they go.** Reports go to a location you specify. Otherwise they go to a private location outside any git repository. If neither is possible, they are delivered in chat. The skill never stages, commits, or pushes reports.
+- **When they are written.** By default, no report files are written; the review appears in the conversation. The skill writes three Markdown reports only when you explicitly ask for files or name an output location. The reports contain your profile content and the analysis.
+- **Where they go.** When you ask for files, they go to a location you specify. Otherwise they go to a location outside any git repository. If neither is possible, they are delivered in chat. The skill never stages, commits, or pushes reports.
 - **How long they are kept.** Retention depends on the host Claude application, not on this plugin. Files in cloud sessions or temporary locations may be removed. Download or copy reports you want to keep, and delete them when you no longer need them.
-- **Temporary processing files.** The host may create temporary files, such as extracted PDF text or page images, while reading the sources you supply. Chat-only delivery prevents report files, but does not guarantee that the host creates no temporary processing files. Their retention is controlled by the host.
-- **Avoiding files.** Ask for chat-only delivery ("show the reports only in chat") if you do not want report files written.
+- **Temporary processing files.** The host may create temporary files, such as extracted PDF text or page images, while reading the sources you supply. Not asking for report files does not guarantee that the host creates no temporary processing files. Their retention is controlled by the host.
+- **Conversation content.** Reviews shown in the conversation are part of that conversation and are kept under your Claude account's data settings.
 
 ## Optional external lookups
 
@@ -49,7 +49,7 @@ LinkedIn Positioning Panel is an instructions-only Claude plugin. It contains on
 
 [English](#privacy-notice--linkedin-positioning-panel) | 繁體中文
 
-更新日期：2026-11-26。適用於 plugin 版本 0.1.5 及其隨附的 Skill 指令。本說明的變更記錄在本儲存庫的歷史中。
+更新日期：2026-12-30。適用於 plugin 版本 0.1.5 及其隨附的 Skill 指令。本說明的變更記錄在本儲存庫的歷史中。
 
 LinkedIn Positioning Panel 是只包含指令的 Claude plugin：內含一個 Skill（文字指令），沒有程式碼、hooks、腳本、MCP 伺服器或連接器。作者沒有為它營運任何服務。本 plugin 不隸屬於 LinkedIn，也未獲其背書。
 
@@ -66,11 +66,11 @@ LinkedIn Positioning Panel 是只包含指令的 Claude plugin：內含一個 Sk
 
 ## 報告檔案
 
-- **何時寫檔**。環境支援寫檔時，完整審查預設會寫出三份 Markdown 報告，內容包含你的個人檔案與分析。
-- **存放位置**。報告寫到你指定的位置；沒有指定時，寫到任何 git 儲存庫以外的私人位置；兩者都不可行時，改在對話中交付。Skill 一律不 stage、commit 或 push 報告。
+- **何時寫檔**。預設不寫報告檔，審查結果呈現在對話中。只有你明確要求檔案或指定輸出位置時，才會寫出三份 Markdown 報告，內容包含你的個人檔案與分析。
+- **存放位置**。你要求檔案時，報告寫到你指定的位置；沒有指定時，寫到任何 git 儲存庫以外的位置；兩者都不可行時，改在對話中交付。Skill 一律不 stage、commit 或 push 報告。
 - **保存期限**。保存期限由主機 Claude 應用程式決定，而不是本 plugin。雲端工作階段或暫存位置中的檔案可能被清除。需要保留的報告請下載或複製，不再需要時請自行刪除。
-- **處理用暫存檔**。讀取你提供的來源時，主機可能建立擷取的 PDF 文字或頁面圖片等暫存檔。只在對話交付可避免報告檔案，但不保證主機完全不建立處理用暫存檔；其保存期限由主機決定。
-- **不要寫檔**。如果不希望寫出報告檔，請要求只在對話中呈現（「結果只在對話呈現」）。
+- **處理用暫存檔**。讀取你提供的來源時，主機可能建立擷取的 PDF 文字或頁面圖片等暫存檔。沒有要求報告檔，不保證主機完全不建立處理用暫存檔；其保存期限由主機決定。
+- **對話內容**。呈現在對話中的審查結果屬於該對話的一部分，依你 Claude 帳號的資料設定保存。
 
 ## 可選的外部查詢
 
