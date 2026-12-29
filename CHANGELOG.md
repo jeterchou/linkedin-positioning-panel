@@ -2,6 +2,12 @@
 
 ## v0.1.5 — Submission candidate, unreleased
 
+### Report files on request, 2026-12-30
+
+- Reviews are delivered in the conversation by default. The skill writes the three report files only when the user explicitly asks for files or names an output location; previously it wrote them whenever the host supported it. Drafts are no longer saved to disk for a verifier unless files were requested.
+- Align both READMEs and the privacy notice with the new default.
+- Run the six planned lookup cases and one file-request case on the revised SKILL.md (SHA-256 `cd0abfaeb107f67df9dc43feecee1b2b2b34b838c7f73c7cf194a3b6438feeeb`), once each, in Claude Code 2.1.358. Lookups stayed within authorization in all of them. Reading a retrieved page was not exercised, because the test environment's network policy refused the request. Details are in the README's Test status.
+
 ### Submission preparation update, 2026-12-15
 
 - Separate repository acquisition and inspection from the local plugin-loading command in both READMEs to address the portal's download-and-run warning; portal re-validation remains outstanding.
