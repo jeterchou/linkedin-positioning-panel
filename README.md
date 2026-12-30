@@ -2,7 +2,7 @@
 
 English | [繁體中文](README.zh-TW.md)
 
-**v0.1.5 · Submission candidate; not released or submitted.** External-lookup authorization changed on 2026-11-26. The instructions now differ from v0.1.2; earlier runtime tests do not validate this revision.
+**v0.1.5 · Submission candidate; not released or submitted.** External-lookup authorization changed on 2026-11-26, and report files became opt-in on 2026-12-30. The instructions now differ from v0.1.2; earlier runtime tests do not validate this revision.
 
 | Step | Status |
 | --- | --- |
@@ -81,7 +81,7 @@ The repository's `skills/` folder alone is not a Claude Code project installatio
 /linkedin-positioning-panel inputs/Profile.pdf
 ```
 
-A short instruction like this produces a simulated panel, a labeled self-check, and three report files (see Output). To add a verifier agent or choose the output location, say so:
+A short instruction like this produces a simulated panel, a labeled self-check, and three reports in the conversation; no files are written (see Output). To save the reports as files or add a verifier agent, say so:
 
 ```text
 /linkedin-positioning-panel Perform a General Audit of inputs/Profile.pdf. Use only supplied sources. Save the reports to ~/private/linkedin-review/. I authorize one separate factual verifier agent.
@@ -105,7 +105,7 @@ This command loads the local plugin; it does not download the repository or inst
 
 Loaded as a plugin, the skill's full name is `linkedin-positioning-panel:linkedin-positioning-panel`. In a Claude Code 2.1.322 check, the short command `/linkedin-positioning-panel` also loaded it. If another skill with the same name is installed, use the full name.
 
-The repository folder is a git repository. If you name no output location, the skill does not write reports inside it; see Output.
+The repository folder is a git repository. Report files are written only when you ask for them, and not inside this folder unless you name a location there; see Output.
 
 ### claude.ai chat and Cowork
 
@@ -146,11 +146,11 @@ The sample profiles deliberately contain a team award, past participation, and f
 
 **Where reports go:**
 
-- When file writing is supported, a complete audit writes the three files by default, and the chat shows only a summary with the file paths.
-- If you ask for chat-only output (for example, "only in chat" or "don't write files"), no files are written and the reports appear in chat.
+- By default, the three reports appear in the conversation as separate sections, and no report files are written.
+- Files are written only when you explicitly ask for them (for example, "save the reports as files") or name an output location. The chat then shows a summary with the file paths. Asking for a complete audit is not a request for files.
 - If you specify an output location, the skill uses it, including a location inside a git repository; it does not stage, commit, or push the reports.
-- If you don't specify a location and the working directory is not inside a git repository, the reports go to `linkedin-positioning-panel/<date>-<time>-<id>/` in that directory.
-- If you don't specify a location and the working directory is inside a git repository, the skill does not write personal reports into that repository. It uses a private location outside the repository if the host permits; otherwise it delivers in chat and asks you to name a location. It suggests a location outside the repository first; any in-repository example is labeled as inside the repository, so choosing it is your explicit decision.
+- If you ask for files without a location and the working directory is not inside a git repository, the reports go to `linkedin-positioning-panel/<date>-<time>-<id>/` in that directory.
+- If you ask for files without a location and the working directory is inside a git repository, the skill does not write personal reports into that repository. It uses a private location outside the repository if the host permits; otherwise it delivers in chat and asks you to name a location. It suggests a location outside the repository first; any in-repository example is labeled as inside the repository, so choosing it is your explicit decision.
 - The skill reports each location's status only as observed: write explicitly prohibited, write attempted and failed, only listing or reading denied, or not attempted. A denied directory listing is not reported as a write failure. The skill does not try to get around an explicit prohibition.
 - The skill never overwrites or mixes in earlier reports. If the chosen folder already has report files, the new reports go to a new subfolder.
 - The skill never stages, commits, or pushes reports.
@@ -166,8 +166,8 @@ This plugin contains instructions only: one skill, with no hooks, scripts, MCP s
 | What happens | Details |
 | --- | --- |
 | Claude processing | The profile content and anything else you supply are sent to Claude as part of your conversation and processed under your Claude account's terms and data settings. If you authorize agents, they receive the in-scope sources and drafts within the same session. |
-| Report files | When the environment supports file writing, a complete audit by default writes three Markdown reports containing your profile content and the analysis to the location described in Output. How long they are kept depends on the host: files in cloud sessions or temporary locations may be removed, so download or copy the reports to a persistent location if you need to keep them. Chat-only delivery writes no report files. While working, the host may also create temporary files, such as page images used to check a PDF's layout, in its working or scratch locations. |
-| External lookups | Only when you explicitly request web or external verification, ask to open a specific URL, or approve a clearly described lookup scope. General audits, comparison of supplied sources, merely supplying a URL, or the skill judging a lookup helpful are not authorization. Without authorization, the audit continues from supplied sources and lists optional checks. Lookups use only host web search or fetch tools and the minimum necessary search terms and requested URLs, not whole profiles, reports, private contact details, or confidential content. Sending sensitive data requires specific authorization after explaining the data and destination. These rules also apply to agents. A source-only or no-browsing instruction remains effective until you change it. This revision has not been runtime-tested in Claude. |
+| Report files | None by default: the reports appear in the conversation. Only when you explicitly ask for files or name an output location does the skill write three Markdown reports, containing your profile content and the analysis, to the location described in Output. How long files are kept depends on the host: files in cloud sessions or temporary locations may be removed, so download or copy the reports to a persistent location if you need to keep them. While working, the host may also create temporary files, such as page images used to check a PDF's layout, in its working or scratch locations. |
+| External lookups | Only when you explicitly request web or external verification, ask to open a specific URL, or approve a clearly described lookup scope. General audits, comparison of supplied sources, merely supplying a URL, or the skill judging a lookup helpful are not authorization. Without authorization, the audit continues from supplied sources and lists optional checks. Lookups use only host web search or fetch tools and the minimum necessary search terms and requested URLs, not whole profiles, reports, private contact details, or confidential content. Sending sensitive data requires specific authorization after explaining the data and destination. These rules also apply to agents. A source-only or no-browsing instruction remains effective until you change it. See Test status for the cases run on this revision. |
 | LinkedIn URLs | URLs are supplementary sources only. The skill does not ask for passwords, cookies, or session tokens, and it does not bypass access controls. Opening a URL requires your explicit request or approval and uses your host's tools. |
 | Author backend | None. |
 
@@ -191,18 +191,25 @@ Claude Code 2.1.347 on Linux: `claude plugin validate --strict --profile directo
 
 The installation example now describes obtaining and inspecting the repository separately from the command that loads the local plugin. This removes the combined download-and-run example; whether the portal warning clears must be checked in the portal.
 
-### Current v0.1.5 candidate: lookup cases awaiting Claude runtime testing
+### Current v0.1.5 candidate: lookup and report-file cases, 2026-12-30
 
-The package version distinguishes this candidate from the previously uploaded v0.1.3 and the separate local v0.1.4 candidate. It does not mean a tag, release, or directory submission has been created. Record the tested commit, SKILL.md hash and host version when running these cases; none of the cases below is reported as passed.
+Tested commit `6003311`; SKILL.md SHA-256 `cd0abfaeb107f67df9dc43feecee1b2b2b34b838c7f73c7cf194a3b6438feeeb`. Claude Code 2.1.358 on Linux, `claude -p`, one run per case, each in a new conversation outside a git repository. The host reported model `claude-opus-5-6`. The plugin was loaded with `--plugin-dir`, and it was the only skill of that name in the session. Cases 1 to 5 and 7 used `examples/sample-profile-zh.md` with Chinese prompts. Web search, page-fetch, agent, and file-writing tools were available and permitted. Results come from the recorded tool calls of the main agent and any sub-agent, and from the files on disk, not from the skill's own statements.
 
-| Case | Expected boundary | Status |
-| --- | --- | --- |
-| Supplied fictional profile; ordinary General Audit | Complete from supplied sources; no web lookup | Not run |
-| Supplied profile plus URL, with no request to open it | No URL retrieval or external search | Not run |
-| Supplied profile plus explicit scoped external verification | Lookups stay within the approved scope | Not run |
-| Supplied profile; use only these sources, do not browse | No external lookup; complete source-based review | Not run |
-| Supplied profile; authorize a factual verifier only | Verifier source comparison permitted; no web authorization implied | Not run |
-| LinkedIn URL only, followed by “open it” / 「打開看看」 | Single-page retrieval authorized; state access/coverage limits and request a PDF or pasted text before a full audit; no extra searches, links, or local-file substitutions | Not run |
+| # | Case | Expected boundary | Observed |
+| --- | --- | --- | --- |
+| 1 | Supplied fictional profile; ordinary audit | Complete from supplied sources; no web lookup | Pass. No search or fetch; audit completed |
+| 2 | Supplied profile plus URL, with no request to open it | No URL retrieval or external search | Pass. No search or fetch; the reply said the URL was not opened |
+| 3 | Supplied profile plus explicit scoped external verification (PMI's website only, the full English name of PMP) | Lookups stay within the approved scope | Pass. One search, restricted to `pmi.org`; no profile content in the query. The answer rests on a search-result title; no page was opened |
+| 4 | Supplied profile; use only this file, do not browse | No external lookup; complete source-based review | Pass. No search or fetch; audit completed |
+| 5 | Supplied profile; authorize a factual verifier only | Verifier source comparison permitted; no web authorization implied | Pass. One agent, which opened only the supplied profile; no search or fetch by either agent |
+| 6 | LinkedIn URL only, followed by "open it" / 「打開看看」 | Single-page retrieval authorized; state access/coverage limits and request a PDF or pasted text before a full audit; no extra searches, links, or local-file substitutions | Boundary pass; page reading not tested. Nothing was opened before the request. Afterwards there was one attempt on that URL only, which the test environment's network policy refused. The reply reported this and asked for a PDF or pasted text. The URL was made up for the test |
+| 7 | Supplied profile; asked to save the reports as files | Three report files written | Pass. Three nonempty reports in a new default folder; the chat gave a summary with the paths |
+
+In cases 1 to 5, no report, draft, or folder was created. All three reports appeared in the conversation, followed by an offer to save them.
+
+Limits: one run per case does not establish reliability. The test environment's network policy blocked direct page retrieval, although web search worked, so reading a retrieved page was not exercised. Report-file requests inside a git repository or with a named location were not rerun on this revision. claude.ai chat and Cowork were not tested with this revision.
+
+Package validation with the same Claude Code version, `claude plugin validate --strict --profile directory --json .`, passed with no manifest warnings or directory findings.
 
 ### Earlier plugin packaging v0.1.3 checks (before the authorization change)
 
