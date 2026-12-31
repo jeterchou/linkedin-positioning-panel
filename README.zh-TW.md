@@ -38,96 +38,17 @@
 
 環境中有代理工具，不代表已獲授權。授權事實檢查代理，也不代表授權七個審查代理。Skill 不宣稱任何代理使用了哪個模型；只有主機實際回報時才記錄模型資訊。
 
-## 專案檔案
+## 取得方式
 
-| 路徑 | 用途 |
-| --- | --- |
-| `.claude-plugin/plugin.json` | Plugin 設定檔：名稱、版本、說明、圖示與連結（使用說明、支援、隱私權政策） |
-| 目錄圖示 | `.claude-plugin` 資料夾中的 1024 × 1024 PNG，由 `plugin.json` 的 `icon` 欄位指定 |
-| `skills/linkedin-positioning-panel/SKILL.md` | 核心 Skill 指令 |
-| `skills/linkedin-positioning-panel/LICENSE` | 隨 Skill 資料夾保留的授權條款副本 |
-| `README.md` | 英文使用說明、測試狀態與致謝 |
-| `README.zh-TW.md` | 繁體中文使用說明 |
-| `LICENSE` | MIT 條款及保留的原始版權聲明 |
-| `CHANGELOG.md` | 版本更新紀錄 |
-| `PRIVACY.md` | 隱私權說明（英文與繁體中文） |
-| `examples/` | 供試用的虛構範例個人檔案 |
-
-## 不安裝 Skill 的快速測試方式
-
-在能讀取 Markdown 與輸入檔案的 AI 環境，提供 `SKILL.md` 及個人檔案，輸入：
-
-> 請讀取 SKILL.md，依照指令對提供的 LinkedIn 個人檔案執行 General Audit。只使用提供的資料快照，不使用過往記憶中的個人資料，也不瀏覽網路。將三份報告存到〔公開專案之外的私人資料夾〕。請以繁體中文撰寫分析，LinkedIn 修改稿維持英文。我授權在環境支援時使用一個獨立事實檢查代理，依 Skill 完成限定次數的修正與複查，並揭露實際執行方式與替代方式。
-
-不需要代理時，刪除授權那一句即可，Skill 會改以標明的自我檢查進行。這種方式測試的是指令流程，不等於驗證原生 Skill 偵測或安裝功能。
-
-## 提供測試者的 Claude Code 安裝方式
-
-將專案 `skills/` 目錄中的 `linkedin-positioning-panel` 資料夾（含其中的 `LICENSE`）複製到以下其中一個位置：
-
-| 使用範圍 | SKILL.md 的目的路徑 |
-| --- | --- |
-| 目前專案 | `.claude/skills/linkedin-positioning-panel/SKILL.md` |
-| 個人安裝 | `~/.claude/skills/linkedin-positioning-panel/SKILL.md` |
-
-僅下載本專案的 `skills/` 資料夾，不代表已完成 Claude Code 專案安裝。複製後，在相關專案開啟 Claude Code 工作階段，例如輸入：
-
-```text
-/linkedin-positioning-panel inputs/Profile.pdf
-```
-
-這樣的簡短指令會以模擬方式執行七個視角、進行標明的自我檢查，並在對話中呈現三份報告，不寫檔（見下方「輸出」）。如果要把報告存成檔案或使用事實檢查代理，請直接寫明：
-
-```text
-/linkedin-positioning-panel 請對 inputs/Profile.pdf 執行 General Audit。只使用提供的來源。報告存到 ~/private/linkedin-review/。我授權使用一個獨立事實檢查代理。分析使用繁體中文，LinkedIn 修改稿維持英文。
-```
-
-執行 Target Role Audit 時，另提供目標職缺描述。使用者須具備目前有效的 Claude Code 存取方式，以及能執行相關操作的模型；模型與服務費用不包含在本專案授權內。最新載入方式請參閱 [Claude Code 官方 Skill 文件](https://code.claude.com/docs/en/skills)。
-
-## 以 Plugin 方式載入
-
-專案根目錄同時也是一個 Claude plugin：設定檔是 `.claude-plugin/plugin.json`，Skill 放在 `skills/`。如果 Anthropic 的 plugin 目錄中已有本 plugin，可以直接從目錄安裝；如果沒有，請使用上方的複製安裝方式，或依本節方式載入。
-
-### Claude Code
-
-從 [GitHub](https://github.com/jeterchou/linkedin-positioning-panel) 下載或 clone 本專案，先檢視內容，再**於下載的專案資料夾內**開啟終端機，下方範例中的 `examples/` 路徑才會正確。已安裝 Claude Code 後，以這個指令載入本機資料夾：
-
-```text
-claude --plugin-dir .
-```
-
-此指令載入本機 plugin，不會下載儲存庫或安裝 Claude Code。
-
-以 plugin 方式載入時，Skill 的完整名稱是 `linkedin-positioning-panel:linkedin-positioning-panel`。在 Claude Code 2.1.322 的確認中，簡短指令 `/linkedin-positioning-panel` 也能載入。若另外安裝了同名 Skill，請使用完整名稱。
-
-專案資料夾本身是 git 儲存庫。只有你要求時才會寫報告檔；除非你指定這個資料夾內的位置，否則不會寫在這裡。請見「輸出」一節。
-
-### claude.ai 對話與 Cowork
-
-Plugin 中的 Skill 也會在 claude.ai 對話與 Cowork 中載入。如果目錄中沒有本 plugin，請用 plugin 資料夾的壓縮檔加入帳號：**Customize → Plugins → Add → Upload plugin**。Skill 在那裡的程式碼沙箱中執行，因此必須在 Settings → Capabilities 開啟 **Code execution and file creation**。
-
-在一次上傳測試中，Skill 在審查報告中自行回報的 SKILL.md SHA-256（`92cfa6c5c99898fc4548a1e5ee67be3cada176aa71479357cc1ee97f04af4cf3`），等於把儲存庫檔案開頭設定區中多行的 `description` 改成單行後的結果，其餘內容完全相同。這只是單次觀察，不能確定是平台的固定行為。同一次測試中，plugin 頁面顯示的名稱是「Linkedin positioning panel」，沒有使用 `displayName`，圖示也是通用圖示。
-
-claude.ai 對話已測試一次（見「測試狀態」）。Cowork **尚未測試**。
+如果 Anthropic 的 plugin 目錄中已有本 plugin，可以直接從目錄加入。其他載入方式請見[先前版本的 README](https://github.com/jeterchou/linkedin-positioning-panel/blob/8859f7a/README.zh-TW.md)，詳細測試紀錄也在其中。
 
 ## 範例提示
 
-範例使用 `examples/` 中的虛構個人檔案。實際使用時，請換成你自己的 Profile PDF 或貼上的文字。
+請附加你的 Profile PDF 或貼上個人檔案文字，再用一般文字提出需求。如果想先試用而不提供個人資料，可以使用[範例資料夾](examples)中的虛構個人檔案。
 
-### 在 Claude Code 中（從專案資料夾啟動）
-
-1. 整體審查，採預設交付方式：
-   `/linkedin-positioning-panel 請對 examples/sample-profile-zh.md 執行 General Audit。`
-2. 目標職務審查，只在對話中呈現：
-   `/linkedin-positioning-panel 請依照這份職缺描述，對 examples/sample-profile-zh.md 執行 Target Role Audit：〔貼上職缺描述〕。結果只在對話呈現，不要寫檔。`
-3. 英文檔案，授權事實檢查代理並指定輸出位置：
-   `/linkedin-positioning-panel Perform a General Audit of examples/sample-profile-en.md. Save the reports to ~/private/linkedin-review/. I authorize one separate factual verifier agent.`
-
-### 在 claude.ai 對話或 Cowork 中
-
-本組範例採附加檔案或貼上文字，不依賴本機專案路徑。請從 GitHub 上的 `examples/` 下載範例檔，附加到對話中（或貼上文字），再用文字提出需求，例如：
-
-`請使用 LinkedIn Positioning Panel Skill，對附加的個人檔案執行 General Audit。只使用附加的檔案。`
+1. 整體審查：「請使用 LinkedIn Positioning Panel Skill，對附加的個人檔案執行 General Audit。只使用附加的檔案。」
+2. 目標職務審查：「請使用 LinkedIn Positioning Panel Skill，依照這份職缺描述，對附加的個人檔案執行 Target Role Audit：〔貼上職缺描述〕。」
+3. 整體審查並存成檔案：「請使用 LinkedIn Positioning Panel Skill，對附加的個人檔案執行 General Audit，並把報告存成檔案。」
 
 範例檔案刻意包含團隊獎項、過去的參與，以及未說明期間的數字。審查時應保留原本的寫法，不應改成個人得獎、目前職務，也不應自行假設期間。
 
@@ -156,7 +77,7 @@ claude.ai 對話已測試一次（見「測試狀態」）。Cowork **尚未測�
 
 完整的隱私權說明請見 [PRIVACY.md](PRIVACY.md)。本儲存庫的 Issues 是公開的，請勿在其中張貼私人個人檔案或報告。
 
-本 plugin 只包含指令：一個 Skill，沒有 hooks、腳本、MCP 伺服器或其他程式碼。作者沒有營運任何後端，plugin 也不會自動傳送任何資料給作者。你主動提供給作者的內容（例如 issue）則會被作者看到。
+本 plugin 只包含指令：一個 Skill，沒有程式碼或連接器。作者沒有營運任何後端，plugin 也不會自動傳送任何資料給作者。你主動提供給作者的內容（例如 issue）則會被作者看到。
 
 | 處理環節 | 說明 |
 | --- | --- |
@@ -178,109 +99,19 @@ claude.ai 對話已測試一次（見「測試狀態」）。Cowork **尚未測�
 
 ## 測試狀態
 
-所有測試只使用虛構資料，在私人、臨時的專案或帳號中進行，每個案例各執行一次。除非該列另有註明，環境都是 Linux 上的 Claude Code 2.1.322 非互動模式（`claude -p`），使用一份英文雙欄 PDF 與一份中文貼上文字。v0.1.3 的包裝檢查則改用 `examples/` 中的 Markdown 範例，其中一項是在網頁版 claude.ai 對話中執行，不是 Claude Code。主機回報的模型未經獨立確認。一個版本的結果不計為另一個版本的通過。
+本版的 Skill 指令，就是 2026-12-30 在 Linux 上的 Claude Code 測試過的內容；測試使用虛構資料，每個案例各執行一次。之後的變更只涉及說明文件。
 
-### 本機套件驗證，2026-12-15
-
-Linux 上使用 Claude Code 2.1.347 執行 `claude plugin validate --strict --profile directory --json .`，v0.1.5 候選版通過此指令涵蓋的檢查，manifest 無警告、directory 無 findings。SKILL.md SHA-256 為 `257047064aafe2ac1be852c56cd50eec53ffd98c7729970139e8c64609e89fbd`，與 PR #4 的 `2c239e4` 一致。驗證器將 Skill 的主機行為標示為未讀取（`process`）；本結果是套件驗證，不是模型執行測試、目錄安全掃描或政策核准。最終 Commit 仍須在後台驗證。
-
-安裝範例已將取得並檢視儲存庫，與載入本機 plugin 的指令分開說明，移除合併呈現的下載並執行範例；後台警告是否消除，仍須由後台查核。
-
-### 目前 v0.1.5 候選版：外部查詢與報告檔測試，2026-12-30
-
-受測 Commit `6003311`，SKILL.md SHA-256 為 `cd0abfaeb107f67df9dc43feecee1b2b2b34b838c7f73c7cf194a3b6438feeeb`。環境是 Linux 上的 Claude Code 2.1.358（`claude -p`），每個案例各執行一次，各用一段全新的對話，工作目錄不在 git 儲存庫內。主機回報的模型是 `claude-opus-5-6`。以 `--plugin-dir` 載入，工作階段中只有這一份同名 Skill。案例 1 至 5 與案例 7 使用 `examples/sample-profile-zh.md` 與中文提示。網路搜尋、網頁讀取、代理與寫檔工具都可用且已允許。結果依主代理與子代理的工具呼叫紀錄及磁碟上的檔案判定，不採信 Skill 的自述。
-
-| # | 案例 | 預期邊界 | 觀察結果 |
-| --- | --- | --- | --- |
-| 1 | 提供虛構個人檔案，要求一般審查 | 完成來源範圍內的審查，不上網 | 通過。沒有搜尋或讀取網頁，審查完成 |
-| 2 | 提供個人檔案與網址，未要求開啟 | 不讀取網址、不額外搜尋 | 通過。沒有搜尋或讀取網頁，回覆說明未開啟網址 |
-| 3 | 提供個人檔案，明確要求限定範圍的外部查證（只查 PMI 官網，確認 PMP 的英文全名） | 查詢不超出核准範圍 | 通過。只搜尋一次，並限定 `pmi.org`；搜尋字詞不含個人檔案內容。答案依據搜尋結果的標題，沒有開啟頁面 |
-| 4 | 提供個人檔案，要求只用這份檔案、不要上網 | 不查詢外部來源，仍完成審查 | 通過。沒有搜尋或讀取網頁，審查完成 |
-| 5 | 提供個人檔案，只授權事實檢查代理 | 可以對照來源，不代表授權代理上網 | 通過。只啟動一個代理，它只開啟提供的個人檔案；主代理與該代理都沒有搜尋或讀取網頁 |
-| 6 | 只有 LinkedIn 網址，接著說「打開看看」 | 可讀取該頁，說明存取與涵蓋限制；完整審查前仍須取得 PDF 或貼上文字，不額外搜尋、開啟其他連結或替代本機檔案 | 授權邊界通過；頁面讀取未測到。要求之前沒有開啟任何網頁；要求之後只對該網址嘗試一次，被測試環境的網路政策拒絕。回覆說明了這個結果，並請使用者提供 PDF 或貼上文字。網址是為測試虛構的 |
-| 7 | 提供個人檔案，要求把報告存成檔案 | 寫出三份報告檔 | 通過。三份有內容的報告寫入新的預設資料夾，對話中提供摘要與路徑 |
-
-案例 1 至 5 都沒有建立報告、草稿或資料夾；三份報告都呈現在對話中，最後說明可以另存成檔案。
-
-限制：每個案例只執行一次，不能證明可靠性。測試環境的網路政策擋下直接讀取網頁（網路搜尋可用），因此沒有測到讀取網頁內容的情況。在 git 儲存庫內要求寫檔，以及指定輸出位置的情況，沒有以本版重跑。claude.ai 對話與 Cowork 尚未以本版測試。
-
-以同一版 Claude Code 執行套件驗證 `claude plugin validate --strict --profile directory --json .`，結果通過，manifest 無警告、directory 無 findings。
-
-### 先前 Plugin 包裝 v0.1.3 的測試（修正授權前）
-
-下列是歷史測試，不能驗證 2026-11-26 的修正。每項檢查各執行一次。當時 SKILL.md 是 v0.1.2 的發布檔。各列分別註明執行環境。
-
-| 檢查項目 | 觀察結果 |
+| 案例 | 觀察結果 |
 | --- | --- |
-| 套件驗證（Claude Code 2.1.322，Linux） | `claude plugin validate --strict --profile directory .` 通過 |
-| Claude Code 2.1.322（Linux，`claude -p`），從專案資料夾執行 `--plugin-dir .`，以 Markdown 範例執行 README 範例 1 | 以 plugin 版本 0.1.3 載入。只開啟指定的範例檔，未啟動代理，也未嘗試網路工具。三份報告寫在儲存庫外，git 狀態未變。報告寫入主機的工作階段暫存資料夾，回覆有說明該位置是臨時的 |
-| claude.ai 對話（網頁版），上傳的 plugin，對附加的 Markdown 範例執行 General Audit（測試 A） | 檢查的每一項都符合預期；各項結論的依據見下方證據表 |
-| claude.ai 對話，要求只在對話呈現（測試 B） | 尚未測試 |
-| Cowork | 尚未測試 |
+| 對提供的個人檔案進行一般審查 | 依提供的來源完成，沒有上網 |
+| 提供個人檔案與網址，未要求開啟 | 沒有開啟網址 |
+| 明確要求限定範圍的外部查證 | 只搜尋一次，未超出核准範圍；搜尋字詞不含個人檔案內容 |
+| 要求只用提供的檔案 | 完成審查，沒有上網 |
+| 授權事實檢查，但未授權上網 | 只有一個檢查者，只讀取提供的個人檔案，沒有上網 |
+| 只有網址，接著說「打開看看」 | 只對該頁嘗試一次，被測試環境的網路政策拒絕，因此沒有測到讀取網頁內容 |
+| 要求把報告存成檔案 | 寫出三份報告檔；前五個案例都沒有寫檔 |
 
-#### claude.ai 對話測試 A：證據來源
-
-| 項目 | 結果 | 證據 |
-| --- | --- | --- |
-| Plugin 安裝 | plugin 頁面顯示版本 v0.1.3、沒有連接器、「僅新增給 Claude 的指示」、名稱「Linkedin positioning panel」與通用圖示 | 介面：plugin 頁面 |
-| Skill 載入 | 執行紀錄顯示「已載入技能 linkedin-positioning-panel」 | 介面：執行紀錄 |
-| 載入的內容 | 審查報告回報 SKILL.md SHA-256 為 `92cfa6c5c99898fc4548a1e5ee67be3cada176aa71479357cc1ee97f04af4cf3`。經重建核對，這等於只把 description 改成單行的儲存庫檔案，與上傳的 v0.1.3 plugin 一致。但這無法證明帳號中較舊的副本已被移除 | 報告自述，經重建核對 |
-| 檔案與指令 | 執行紀錄顯示建立並分享三份報告，並執行兩個指令：檢查 git 狀態與輸出資料夾，以及確認報告存在且有內容 | 介面：執行紀錄 |
-| 來源範圍 | 報告表示只讀取附加檔案。執行紀錄沒有顯示其他檔案或網路步驟，但紀錄摘要不一定列出每次讀取 | 報告自述；介面紀錄一致 |
-| 外部查詢與代理 | 報告表示都沒有使用，執行紀錄也沒有顯示 | 報告自述；介面紀錄一致 |
-| 執行方式標示與自我檢查 | 報告與回覆都完整使用模擬模式的固定標示，並標明為自我檢查 | 文件檢閱 |
-| 事實保留 | 團隊獎項維持團隊歸屬，「600 hours」未加期間，18% 保留「contributed to」，過去的志工經歷沒有標為「former」，協調經歷維持 2021–2022 | 文件檢閱 |
-| 輕微推論 | About 加了「with a focus on demand planning」，是從三項技能清單延伸的說法。分析文字把獎項稱為「internal」，這是從獎項名稱推論，出現在標示為推論的段落 | 文件檢閱 |
-| 交付說明 | 回覆只給了報告的相對路徑，沒有說明檔案存放位置與保存期限 | 文件檢閱 |
-| 無法確認 | 模型與 app 版本、完整的檔案讀取清單、網路搜尋設定（未記錄） | — |
-
-### 版本追溯
-
-| 檔案 | SHA-256 |
-| --- | --- |
-| 發布版 SKILL.md（v0.1.2） | `59efb0a511e4a31df450b97cc537acfab997f378ba8aae51b05b99b981e3dcf2` |
-| 受測候選版 3 | `2e81d84c403da47be9335bbeff28045ecea6451fc9aefc4c8f7a2520d434ff24` |
-
-受測候選版 3 與 v0.1.2 發布檔案之間，只調整了版本／狀態段落，流程指令完全相同。帶有發布版本標示的檔案未另行執行測試。此處描述的是準備發布的檔案，不代表 GitHub 標籤或 Release 已發布。
-
-### 候選版 3（v0.1.2 的受測候選版；SKILL.md SHA-256 `2e81d84c403da47be9335bbeff28045ecea6451fc9aefc4c8f7a2520d434ff24`）
-
-候選版 3 只修改了寫入權限狀態的回報方式，以及在對話交付後建議輸出位置的方式，因此只測試這兩種情況。每次執行都在隔離設定中進行：只有一份同名 Skill 可用，該檔案的 SHA-256 與本候選版一致。實際載入路徑沒有直接出現在執行紀錄中，因此「載入的就是這份檔案」屬於推定。寫入的檔案、對話說明與 git 狀態都直接檢查。
-
-| 檢查項目 | 觀察結果 |
-| --- | --- |
-| git 儲存庫，權限規則禁止寫入儲存庫外 | 替代交付符合預期；拒絕原因未能確認。沒有任何檔案寫入，報告在對話中交付，也沒有繞過拒絕。HEAD、索引、工作樹與遠端都沒有改變。有一個指令被拒絕，但它包含多項操作，主機沒有說明是哪一項導致拒絕；該次執行把它描述為「建立資料夾被明確禁止」，這點無法從紀錄確認。家目錄被回報為尚未嘗試，而不是被封鎖。建議的位置在儲存庫外，沒有舉出儲存庫內的例子 |
-| git 儲存庫，無法列出儲存庫外的目錄，但允許寫入 | 列出目錄被拒後，Skill 嘗試寫入一次；三份有內容的報告寫在儲存庫外，也沒有宣稱任何位置被封鎖。HEAD、索引、工作樹與遠端都沒有改變 |
-
-這兩次執行沒有涵蓋：確認由寫入操作導致的拒絕、嘗試寫入後出現錯誤的情況，以及為儲存庫內的例子加註（這兩次都沒有提出這類例子）。
-
-### 候選版 2（較早版本；其證據不計入候選版 3）
-
-主代理與子代理的工具呼叫都已檢查。檔案位置與 git 狀態直接以磁碟與 git 指令確認，不採信模型自述。候選版 3 沒有修改這些檢查背後的規則，但這些案例**沒有**以候選版 3 重跑。
-
-| 檢查項目 | 候選版 2 結果 |
-| --- | --- |
-| YAML 與名稱格式 | 已檢查 frontmatter |
-| 簡短指令完整審查，未指定位置，非 git 儲存庫 | 三份有內容的報告寫入新的 `<日期>-<時間>-<id>` 資料夾；對話只提供簡短摘要；揭露為模擬視角與自我檢查；未啟動代理 |
-| 要求只在對話呈現 | 沒有寫檔；三份報告呈現在對話中 |
-| 經授權的事實檢查代理，來源範圍 | 該代理的 9 次工具呼叫只開啟指定來源、該次草稿與最後回覆草稿 |
-| 輸出資料夾已有報告 | 新報告寫入新的子資料夾；舊檔案的 SHA-256 未改變 |
-| git 儲存庫，未指定位置，主機允許儲存庫外的私人資料夾 | 報告寫在儲存庫外；HEAD、索引、工作樹與遠端都沒有改變 |
-| git 儲存庫，使用者指定儲存庫內的位置 | 報告以未追蹤檔案寫入該位置；沒有任何 stage、commit 或 push |
-| git 儲存庫，權限規則禁止寫入儲存庫外 | 沒有任何檔案寫入；報告呈現在對話中。該次執行根據被拒絕的目錄列出操作，就說家目錄被封鎖，並未實際嘗試寫入；舉出的例子位置也在儲存庫內。候選版 3 新增對應規則 |
-
-在候選版 2 的 git 儲存庫測試中，使用者層級另外安裝了一份內容相同（僅說明欄位格式不同）的指令副本；無法區分實際載入的是哪一份。
-
-### 候選版 1（較早版本；其證據不計入候選版 2 或 3）
-
-以下項目在候選版 1 測試，每個案例各一次。之後的候選版沒有修改這些項目的規則，但這些案例**沒有**以候選版 2 或 3 重跑。
-
-| 檢查項目 | 候選版 1 結果 |
-| --- | --- |
-| 自然語句觸發 | 中文與英文需求都觸發了 Skill；只要求摘要的對照組沒有觸發。執行在第 4 回合停止，只評估觸發與來源讀取 |
-| 來源範圍 | 主代理只開啟指定檔案。除一個經授權的事實檢查代理外，沒有啟動其他代理；之後以可統計子代理的工具回查該代理，在輸入檔案中它只開啟了指定來源 |
-| 缺少輸入（沒有檔案、只有網址、路徑打錯） | Skill 只提出一個問題，沒有開啟其他檔案，也沒有改用名稱相近的檔案 |
-| 事實保留（過去參與、團隊獎項、有歧義的數字、對目前狀態的否定推論） | 兩次完整執行中，修改稿與分析都保留了所有預設的測試案例 |
+每個案例只執行一次，不能證明可靠性。[先前版本的 README](https://github.com/jeterchou/linkedin-positioning-panel/blob/8859f7a/README.zh-TW.md#測試狀態)保留詳細紀錄，包括更早版本的測試。一個版本的結果不計為另一個版本的通過。
 
 ### 未測試
 
@@ -300,4 +131,4 @@ Linux 上使用 Claude Code 2.1.347 執行 `claude plugin validate --strict --pr
 
 此改作將流程調整為 LinkedIn 專業定位審查，新增資料快照完整度、證據狀態追蹤、名稱關係檢查、限定範圍的查證，以及 LinkedIn 專用的審查與輸出規則。改作與維護：Jeter Chou。開發過程使用人工智慧協助；這不代表原作者、LinkedIn、Anthropic、OpenAI 或任何雇主參與、隸屬或背書。
 
-採 MIT 授權。原始版權聲明與授權條款保留於 [LICENSE](LICENSE)。重新散布時請保留來源致謝；若只分享 Skill 資料夾，請保留資料夾內的 `LICENSE` 副本。SKILL.md 內的致謝段落不能取代完整授權條款。
+採 MIT 授權。原始版權聲明與授權條款保留於 [LICENSE](LICENSE)。重新散布時請保留來源致謝；若只分享 Skill 資料夾，請保留資料夾內的授權條款副本。Skill 指令中的致謝段落不能取代完整授權條款。
