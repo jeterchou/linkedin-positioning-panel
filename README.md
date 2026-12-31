@@ -2,12 +2,7 @@
 
 English | [繁體中文](README.zh-TW.md)
 
-**v0.1.5 · Submission candidate; not released or submitted.** External-lookup authorization changed on 2026-11-26, and report files became opt-in on 2026-12-30. The instructions now differ from v0.1.2; earlier runtime tests do not validate this revision.
-
-| Step | Status |
-| --- | --- |
-| GitHub release v0.1.5 | Not published (v0.1.2 is the latest published release) |
-| Anthropic plugin directory listing | Not submitted |
+**v0.1.5** · External lookups require your explicit authorization, and report files are written only when you ask. See Test status for what was tested on this revision.
 
 An AI-assisted LinkedIn profile review skill for professional positioning, evidence-based revisions, and clear attribution of individual, team, and collaborative work. Designed for people across industries, not a single profession or career stage.
 
