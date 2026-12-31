@@ -86,7 +86,7 @@ For a Target Role Audit, also provide a target job description. A current Claude
 
 ## Load as a plugin
 
-The repository root is also a Claude plugin. Its manifest is `.claude-plugin/plugin.json`, and its skill is in `skills/`. A listing in Anthropic's plugin directory has not been published; until one is, use the copy-based installation above or load the repository as described here.
+The repository root is also a Claude plugin. Its manifest is `.claude-plugin/plugin.json`, and its skill is in `skills/`. If the plugin is listed in Anthropic's plugin directory, you can install it from there. Otherwise, use the copy-based installation above or load the repository as described here.
 
 ### Claude Code
 
@@ -104,7 +104,7 @@ The repository folder is a git repository. Report files are written only when yo
 
 ### claude.ai chat and Cowork
 
-Skills in a plugin also load in claude.ai chat and Cowork. Until a directory listing exists, add the plugin from a zip of the plugin folder: **Customize → Plugins → Add → Upload plugin**. Skills run in Claude's code sandbox there, so **Code execution and file creation** must be on under Settings → Capabilities.
+Skills in a plugin also load in claude.ai chat and Cowork. If the plugin is not listed in the directory, add it from a zip of the plugin folder: **Customize → Plugins → Add → Upload plugin**. Skills run in Claude's code sandbox there, so **Code execution and file creation** must be on under Settings → Capabilities.
 
 In one upload test, the SKILL.md SHA-256 that the skill reported in its audit (`92cfa6c5c99898fc4548a1e5ee67be3cada176aa71479357cc1ee97f04af4cf3`) matched the repository file with the multi-line `description` in its front matter rewritten as a single line; the rest was identical. This was observed once and is not established as fixed platform behavior. In the same test, the plugin page listed the plugin as "Linkedin positioning panel", not by its `displayName`, with a generic icon.
 

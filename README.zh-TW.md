@@ -86,7 +86,7 @@
 
 ## 以 Plugin 方式載入
 
-專案根目錄同時也是一個 Claude plugin：設定檔是 `.claude-plugin/plugin.json`，Skill 放在 `skills/`。本專案尚未在 Anthropic 的 plugin 目錄上架；上架前，請使用上方的複製安裝方式，或依本節方式載入。
+專案根目錄同時也是一個 Claude plugin：設定檔是 `.claude-plugin/plugin.json`，Skill 放在 `skills/`。如果 Anthropic 的 plugin 目錄中已有本 plugin，可以直接從目錄安裝；如果沒有，請使用上方的複製安裝方式，或依本節方式載入。
 
 ### Claude Code
 
@@ -104,7 +104,7 @@ claude --plugin-dir .
 
 ### claude.ai 對話與 Cowork
 
-Plugin 中的 Skill 也會在 claude.ai 對話與 Cowork 中載入。上架前，請用 plugin 資料夾的壓縮檔加入帳號：**Customize → Plugins → Add → Upload plugin**。Skill 在那裡的程式碼沙箱中執行，因此必須在 Settings → Capabilities 開啟 **Code execution and file creation**。
+Plugin 中的 Skill 也會在 claude.ai 對話與 Cowork 中載入。如果目錄中沒有本 plugin，請用 plugin 資料夾的壓縮檔加入帳號：**Customize → Plugins → Add → Upload plugin**。Skill 在那裡的程式碼沙箱中執行，因此必須在 Settings → Capabilities 開啟 **Code execution and file creation**。
 
 在一次上傳測試中，Skill 在審查報告中自行回報的 SKILL.md SHA-256（`92cfa6c5c99898fc4548a1e5ee67be3cada176aa71479357cc1ee97f04af4cf3`），等於把儲存庫檔案開頭設定區中多行的 `description` 改成單行後的結果，其餘內容完全相同。這只是單次觀察，不能確定是平台的固定行為。同一次測試中，plugin 頁面顯示的名稱是「Linkedin positioning panel」，沒有使用 `displayName`，圖示也是通用圖示。
 
