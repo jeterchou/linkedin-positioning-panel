@@ -6,7 +6,7 @@ This file lists what changed for users in each version. Test and packaging recor
 
 ### Documentation, 2026-12-31
 
-- Shorten both READMEs and this changelog so that the files shipped with the plugin describe what it does, how to ask for a review, and how data is handled. Loading steps and detailed test records remain available through links to the earlier versions.
+- Shorten both READMEs and this changelog so that the files shipped with the plugin describe what it does, how to ask for a review, and how data is handled. Notes for testers and detailed test records remain available through links to the earlier versions.
 - Shorten one sentence in each language of the privacy notice. Data handling and the skill instructions are unchanged.
 
 ### Report files on request, 2026-12-30
