@@ -38,10 +38,6 @@ No passwords, login cookies, or session tokens are required or requested. The sk
 
 Having agent tools available does not count as authorization. Authorizing a verifier does not authorize seven reviewer agents. The skill does not assert which model an agent used; it records model information only where the host reports it.
 
-## Getting the plugin
-
-If the plugin is listed in Anthropic's plugin directory, you can add it from there. For other ways to load it, see the [earlier README](https://github.com/jeterchou/linkedin-positioning-panel/blob/8859f7a/README.md), which also holds the detailed test records.
-
 ## Example prompts
 
 Attach your Profile PDF export or paste your profile text, then ask in words. To try the skill without personal data, use one of the fictional profiles in the [examples folder](examples).
@@ -82,7 +78,7 @@ This plugin contains instructions only: one skill, with no code or connectors. I
 | What happens | Details |
 | --- | --- |
 | Claude processing | The profile content and anything else you supply are sent to Claude as part of your conversation and processed under your Claude account's terms and data settings. If you authorize agents, they receive the in-scope sources and drafts within the same session. |
-| Report files | None by default: the reports appear in the conversation. Only when you explicitly ask for files or name an output location does the skill write three Markdown reports, containing your profile content and the analysis, to the location described in Output. How long files are kept depends on the host: files in cloud sessions or temporary locations may be removed, so download or copy the reports to a persistent location if you need to keep them. While working, the host may also create temporary files, such as page images used to check a PDF's layout, in its working or scratch locations. |
+| Report files | None by default: the reports appear in the conversation. Only when you explicitly ask for files or name an output location does the skill write three Markdown reports, containing your profile content and the analysis, to the location described in Output. How long files are kept depends on the host: files in cloud sessions or temporary locations may be removed, so keep your own copy of any report you need. While working, the host may also create temporary files, such as page images used to check a PDF's layout, in its working or scratch locations. |
 | External lookups | Only when you explicitly request web or external verification, ask to open a specific URL, or approve a clearly described lookup scope. General audits, comparison of supplied sources, merely supplying a URL, or the skill judging a lookup helpful are not authorization. Without authorization, the audit continues from supplied sources and lists optional checks. Lookups use only host web search or fetch tools and the minimum necessary search terms and requested URLs, not whole profiles, reports, private contact details, or confidential content. Sending sensitive data requires specific authorization after explaining the data and destination. These rules also apply to agents. A source-only or no-browsing instruction remains effective until you change it. See Test status for the cases run on this revision. |
 | LinkedIn URLs | URLs are supplementary sources only. The skill does not ask for passwords, cookies, or session tokens, and it does not bypass access controls. Opening a URL requires your explicit request or approval and uses your host's tools. |
 | Author backend | None. |
@@ -111,7 +107,7 @@ The skill instructions in this revision are the ones tested on 2026-12-30 in Cla
 | URL only, followed by "open it" | One attempt on that page only, refused by the test environment's network policy, so reading a retrieved page was not tested |
 | Request to save the reports as files | Three report files written; no files were written in the first five cases |
 
-One run per case does not establish reliability. The [earlier README](https://github.com/jeterchou/linkedin-positioning-panel/blob/8859f7a/README.md#test-status) holds the detailed records, including tests of earlier revisions. Results from one revision are not counted as passes for another.
+One run per case does not establish reliability. The [earlier README](https://github.com/jeterchou/linkedin-positioning-panel/blob/8859f7a/README.md) holds the detailed records, including tests of earlier revisions, and the notes for testers. Results from one revision are not counted as passes for another.
 
 ### Not tested
 
