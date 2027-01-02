@@ -1,12 +1,12 @@
-![LinkedIn Positioning Panel icon](assets/icon-160.png)
+![LinkedIn Review Panel icon](assets/icon-160.png)
 
-# LinkedIn Positioning Panel
+# LinkedIn Review Panel
 
 English | [繁體中文](README.zh-TW.md)
 
 **v0.1.6** · External lookups require your explicit authorization, and report files are written only when you ask. See Test status for what was tested on this revision.
 
-Listed in the [Claude plugin directory](https://claude.ai/plugins/id/1bfe1de3-1d97-4e75-9ff5-608fd78969e2%40anthropic-plugin-directory).
+Listed in the [Claude plugin directory](https://claude.ai/plugins/id/1bfe1de3-1d97-4e75-9ff5-608fd78969e2%40anthropic-plugin-directory). Previously named LinkedIn Positioning Panel; the repository address and the skill's internal name are unchanged.
 
 An AI-assisted LinkedIn profile review skill for professional positioning, evidence-based revisions, and clear attribution of individual, team, and collaborative work. Designed for people across industries, not a single profession or career stage.
 
@@ -46,9 +46,9 @@ Having agent tools available does not count as authorization. Authorizing a veri
 
 Attach your Profile PDF export or paste your profile text, then ask in words. To try the skill without personal data, use one of the fictional profiles in the [examples folder](examples).
 
-1. General Audit: "Use the LinkedIn Positioning Panel skill to perform a General Audit of the attached profile. Use only the attached file."
-2. Target Role Audit: "Use the LinkedIn Positioning Panel skill to perform a Target Role Audit of the attached profile against this job description: [paste the job description]."
-3. General Audit in Chinese, with report files: 「請使用 LinkedIn Positioning Panel Skill，對附加的個人檔案執行 General Audit，並把報告存成檔案。」
+1. General Audit: "Use the LinkedIn Review Panel skill to perform a General Audit of the attached profile. Use only the attached file."
+2. Target Role Audit: "Use the LinkedIn Review Panel skill to perform a Target Role Audit of the attached profile against this job description: [paste the job description]."
+3. General Audit in Chinese, with report files: 「請使用 LinkedIn Review Panel Skill，對附加的個人檔案執行 General Audit，並把報告存成檔案。」
 
 The sample profiles deliberately contain a team award, past participation, and figures without a stated period. A careful review keeps that wording as supplied rather than turning it into an individual award, a current role, or an assumed period.
 
@@ -99,7 +99,7 @@ Never invent or upgrade job titles, employers, dates, responsibilities, team siz
 
 ## Test status
 
-The skill instructions in this revision are the ones tested on 2026-12-30 in Claude Code on Linux, with fictional data and one run per case. Later changes affect documentation, the icon, and the revision line only.
+The skill instructions in this revision are the ones tested on 2026-12-30 in Claude Code on Linux, with fictional data and one run per case. Later changes affect documentation, the icon, the display name, and the revision line only.
 
 | Case | Observed |
 | --- | --- |

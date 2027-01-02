@@ -4,8 +4,9 @@ This file lists what changed for users in each version. Test and packaging recor
 
 ## v0.1.6 — 2027-01
 
+- Rename the plugin from LinkedIn Positioning Panel to LinkedIn Review Panel. The repository address and the skill's internal name are unchanged.
 - New icon.
-- Update the READMEs, this changelog, and the revision line now that the plugin is listed. The review workflow is unchanged.
+- Update the READMEs, this changelog, the privacy notice's name and version, and the revision line now that the plugin is listed. The review workflow is unchanged.
 
 ## v0.1.5 — Published 2026-12-31
 

@@ -9,7 +9,7 @@ description: >-
   適用於 LinkedIn 個人檔案檢視、專業定位、標題、自我介紹與工作經歷改寫。
 ---
 
-# LinkedIn Positioning Panel
+# LinkedIn Review Panel
 
 Revision: v0.1.6, 2027-01. Review workflow unchanged from v0.1.5: explicit authorization is required for external lookups, including URL retrieval and deeper research, and report files are written only when the user asks for them.
 
