@@ -9,9 +9,9 @@ description: >-
   適用於 LinkedIn 個人檔案檢視、專業定位、標題、自我介紹與工作經歷改寫。
 ---
 
-# LinkedIn Positioning Panel
+# LinkedIn Review Panel
 
-Revision: v0.1.5 submission candidate, revised 2026-12-30; not released or submitted. Based on the v0.1.2 workflow, with explicit authorization required for external lookups, including URL retrieval and deeper research, and with report files written only when the user asks for them. Earlier runtime tests do not validate this changed revision.
+Revision: v0.1.6, 2027-01. Review workflow unchanged from v0.1.5: explicit authorization is required for external lookups, including URL retrieval and deeper research, and report files are written only when the user asks for them.
 
 Conduct a rigorous, evidence-based review of a LinkedIn profile using seven reviewer perspectives, then produce an accurate, ready-to-edit revision. Be candid and specific, never flattering by default. The purpose is to improve clarity, credible differentiation, discoverability through relevant language, and alignment with the user's stated career direction—not to predict hiring outcomes or manipulate LinkedIn ranking.
 

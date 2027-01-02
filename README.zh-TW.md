@@ -1,8 +1,12 @@
-# LinkedIn Positioning Panel
+![LinkedIn Review Panel 圖示](assets/icon-160.png)
+
+# LinkedIn Review Panel
 
 [English](README.md) | 繁體中文
 
-**v0.1.5** · 外部查詢須經你明確授權；只有你要求時才會寫出報告檔。本版測試範圍見「測試狀態」。
+**v0.1.6** · 外部查詢須經你明確授權；只有你要求時才會寫出報告檔。本版測試範圍見「測試狀態」。
+
+已在 [Claude 外掛目錄](https://claude.ai/plugins/id/1bfe1de3-1d97-4e75-9ff5-608fd78969e2%40anthropic-plugin-directory)上架。原名 LinkedIn Positioning Panel；存放庫網址與 Skill 的內部名稱不變。
 
 運用人工智慧協助審查 LinkedIn 個人檔案的 Skill，著重專業定位、有依據的文字修訂，以及個人、團隊與合作成果的清楚歸屬。適用於不同產業與職涯階段。
 
@@ -42,9 +46,9 @@
 
 請附加你的 Profile PDF 或貼上個人檔案文字，再用一般文字提出需求。如果想先試用而不提供個人資料，可以使用[範例資料夾](examples)中的虛構個人檔案。
 
-1. 整體審查：「請使用 LinkedIn Positioning Panel Skill，對附加的個人檔案執行 General Audit。只使用附加的檔案。」
-2. 目標職務審查：「請使用 LinkedIn Positioning Panel Skill，依照這份職缺描述，對附加的個人檔案執行 Target Role Audit：〔貼上職缺描述〕。」
-3. 整體審查並存成檔案：「請使用 LinkedIn Positioning Panel Skill，對附加的個人檔案執行 General Audit，並把報告存成檔案。」
+1. 整體審查：「請使用 LinkedIn Review Panel Skill，對附加的個人檔案執行 General Audit。只使用附加的檔案。」
+2. 目標職務審查：「請使用 LinkedIn Review Panel Skill，依照這份職缺描述，對附加的個人檔案執行 Target Role Audit：〔貼上職缺描述〕。」
+3. 整體審查並存成檔案：「請使用 LinkedIn Review Panel Skill，對附加的個人檔案執行 General Audit，並把報告存成檔案。」
 
 範例檔案刻意包含團隊獎項、過去的參與，以及未說明期間的數字。審查時應保留原本的寫法，不應改成個人得獎、目前職務，也不應自行假設期間。
 
@@ -95,7 +99,7 @@
 
 ## 測試狀態
 
-本版的 Skill 指令，就是 2026-12-30 在 Linux 上的 Claude Code 測試過的內容；測試使用虛構資料，每個案例各執行一次。之後的變更只涉及說明文件。
+本版的 Skill 指令，就是 2026-12-30 在 Linux 上的 Claude Code 測試過的內容；測試使用虛構資料，每個案例各執行一次。之後的變更只涉及說明文件、圖示、顯示名稱與版本說明。
 
 | 案例 | 觀察結果 |
 | --- | --- |
@@ -106,6 +110,8 @@
 | 授權事實檢查，但未授權上網 | 只有一個檢查者，只讀取提供的個人檔案，沒有上網 |
 | 只有網址，接著說「打開看看」 | 只對該頁嘗試一次，被測試環境的網路政策拒絕，因此沒有測到讀取網頁內容 |
 | 要求把報告存成檔案 | 寫出三份報告檔；前五個案例都沒有寫檔 |
+
+維護者另於 2026-12-30 在 claude.ai 對其中三個案例各執行一次：一般審查、提供個人檔案與網址、只有網址並接著說「打開看看」。三次都符合預期。最後一個案例中，網站拒絕自動讀取，因此讀取網頁內容仍未測試。
 
 每個案例只執行一次，不能證明可靠性。[先前版本的 README](https://github.com/jeterchou/linkedin-positioning-panel/blob/8859f7a/README.zh-TW.md)保留詳細紀錄（包括更早版本的測試）與測試者說明。一個版本的結果不計為另一個版本的通過。
 
