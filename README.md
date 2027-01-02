@@ -1,8 +1,12 @@
+![LinkedIn Positioning Panel icon](assets/icon-160.png)
+
 # LinkedIn Positioning Panel
 
 English | [繁體中文](README.zh-TW.md)
 
-**v0.1.5** · External lookups require your explicit authorization, and report files are written only when you ask. See Test status for what was tested on this revision.
+**v0.1.6** · External lookups require your explicit authorization, and report files are written only when you ask. See Test status for what was tested on this revision.
+
+Listed in the [Claude plugin directory](https://claude.ai/plugins/id/1bfe1de3-1d97-4e75-9ff5-608fd78969e2%40anthropic-plugin-directory).
 
 An AI-assisted LinkedIn profile review skill for professional positioning, evidence-based revisions, and clear attribution of individual, team, and collaborative work. Designed for people across industries, not a single profession or career stage.
 
@@ -95,7 +99,7 @@ Never invent or upgrade job titles, employers, dates, responsibilities, team siz
 
 ## Test status
 
-The skill instructions in this revision are the ones tested on 2026-12-30 in Claude Code on Linux, with fictional data and one run per case. Later changes affect documentation only.
+The skill instructions in this revision are the ones tested on 2026-12-30 in Claude Code on Linux, with fictional data and one run per case. Later changes affect documentation, the icon, and the revision line only.
 
 | Case | Observed |
 | --- | --- |
@@ -106,6 +110,8 @@ The skill instructions in this revision are the ones tested on 2026-12-30 in Cla
 | Factual verifier authorized, web lookups not authorized | One verifier, which read only the supplied profile; no web lookup |
 | URL only, followed by "open it" | One attempt on that page only, refused by the test environment's network policy, so reading a retrieved page was not tested |
 | Request to save the reports as files | Three report files written; no files were written in the first five cases |
+
+The maintainer also ran three of these cases once each in claude.ai on 2026-12-30: an ordinary audit, a profile plus a URL, and a URL followed by "open it". All three behaved as expected. In the last case the site refused automated reading, so reading a retrieved page remains untested.
 
 One run per case does not establish reliability. The [earlier README](https://github.com/jeterchou/linkedin-positioning-panel/blob/8859f7a/README.md) holds the detailed records, including tests of earlier revisions, and the notes for testers. Results from one revision are not counted as passes for another.
 
